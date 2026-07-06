@@ -1,240 +1,127 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>GPS CMC</title>
 
 <style>
-
 *{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:Segoe UI,Arial,sans-serif;
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
 }
 
 html,body{
-width:100%;
-height:100%;
-overflow:hidden;
-background:#0053A6;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    font-family:Arial, Helvetica, sans-serif;
 }
 
 /* Splash */
 
 #splash{
-
-position:fixed;
-inset:0;
-
-display:flex;
-justify-content:center;
-align-items:center;
-flex-direction:column;
-
-background:
-linear-gradient(135deg,#004A99 0%,#006FD6 45%,#35A8FF 100%);
-
-z-index:9999;
-
-transition:opacity .8s ease;
-
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:linear-gradient(180deg,#0058B6,#0A74D8,#48A8F5);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
 }
 
-.logo{
-
-width:220px;
-max-width:70%;
-
-animation:logo 1.4s ease;
-
-filter:
-drop-shadow(0 10px 25px rgba(0,0,0,.35));
-
+#logo{
+    width:220px;
+    max-width:70%;
+    animation:zoom 1.5s ease;
 }
 
 h1{
-
-margin-top:35px;
-
-font-size:40px;
-
-color:white;
-
-letter-spacing:3px;
-
-font-weight:700;
-
-animation:fadeUp 1.6s;
-
+    color:white;
+    margin-top:25px;
+    font-size:34px;
+    letter-spacing:2px;
 }
 
-.sub{
-
-margin-top:10px;
-
-color:white;
-
-font-size:17px;
-
-opacity:.9;
-
-animation:fadeUp 1.8s;
-
+p{
+    color:white;
+    margin-top:8px;
+    opacity:.85;
 }
 
 .loader{
-
-margin-top:45px;
-
-width:70px;
-height:70px;
-
-border-radius:50%;
-
-border:5px solid rgba(255,255,255,.2);
-
-border-top:5px solid white;
-
-animation:spin 1s linear infinite;
-
+    margin-top:35px;
+    width:50px;
+    height:50px;
+    border:5px solid rgba(255,255,255,.2);
+    border-top:5px solid white;
+    border-radius:50%;
+    animation:spin 1s linear infinite;
 }
-
-/* Barra inferior */
-
-.bottom{
-
-position:absolute;
-
-bottom:40px;
-
-color:white;
-
-font-size:14px;
-
-opacity:.7;
-
-}
-
-/* Web */
-
-#app{
-
-display:none;
-
-width:100%;
-height:100%;
-
-border:none;
-
-}
-
-/* Animaciones */
 
 @keyframes spin{
-
-100%{
-
-transform:rotate(360deg);
-
+    to{
+        transform:rotate(360deg);
+    }
 }
 
+@keyframes zoom{
+    from{
+        transform:scale(.5);
+        opacity:0;
+    }
+    to{
+        transform:scale(1);
+        opacity:1;
+    }
 }
 
-@keyframes logo{
+/* Plataforma */
 
-0%{
-
-transform:scale(.5);
-
-opacity:0;
-
+iframe{
+    width:100%;
+    height:100%;
+    border:none;
+    display:none;
 }
-
-100%{
-
-transform:scale(1);
-
-opacity:1;
-
-}
-
-}
-
-@keyframes fadeUp{
-
-0%{
-
-opacity:0;
-
-transform:translateY(25px);
-
-}
-
-100%{
-
-opacity:1;
-
-transform:translateY(0);
-
-}
-
-}
-
 </style>
 
 </head>
-
 <body>
 
 <div id="splash">
 
-<img src="logo.png" class="logo">
+    <!-- Cambia logo.png por tu logo -->
+    <img src="logo.png" id="logo">
 
-<h1>GPS CMC</h1>
+    <h1>GPS CMC</h1>
 
-<div class="sub">
-Monitoreo y Control en Tiempo Real
-</div>
+    <p>Monitoreo y Control en Tiempo Real</p>
 
-<div class="loader"></div>
-
-<div class="bottom">
-Cargando plataforma...
-</div>
+    <div class="loader"></div>
 
 </div>
 
 <iframe
-
-id="app"
-
+id="web"
 src="https://oneguard.webtrack.online/login">
-
 </iframe>
 
 <script>
 
 setTimeout(function(){
 
-document.getElementById("splash").style.opacity="0";
+    document.getElementById("splash").style.display="none";
 
-setTimeout(function(){
-
-document.getElementById("splash").style.display="none";
-
-document.getElementById("app").style.display="block";
-
-},800);
+    document.getElementById("web").style.display="block";
 
 },3000);
 
 </script>
 
 </body>
-
 </html>
